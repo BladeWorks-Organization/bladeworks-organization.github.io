@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>BladeWorks</title>
+    <link>https://bladeworks.devs.surf/</link>
+    <description>BladeWorks is an open-source organization that builds random niche projects for fun, just because we can.</description>
+    <language>en-us</language>
+    <atom:link href="https://bladeworks.devs.surf/feed.xml" rel="self" type="application/rss+xml" />
+
+  </channel>
+</rss>

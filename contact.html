@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact · BladeWorks</title>
+    <meta name="description" content="Get in touch with BladeWorks: questions, bug reports, collaboration ideas, or just to say hello." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#469729" />
+    <link rel="canonical" href="https://bladeworks.devs.surf/contact.html" />
+    <link rel="alternate" type="application/rss+xml" title="BladeWorks RSS Feed" href="feed.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BladeWorks" />
+    <meta property="og:title" content="Contact · BladeWorks" />
+    <meta property="og:description" content="Get in touch with BladeWorks: questions, bug reports, collaboration ideas, or just to say hello." />
+    <meta property="og:url" content="https://bladeworks.devs.surf/contact.html" />
+    <meta property="og:image" content="https://bladeworks.devs.surf/assets/background.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact · BladeWorks" />
+    <meta name="twitter:description" content="Get in touch with BladeWorks: questions, bug reports, collaboration ideas, or just to say hello." />
+    <meta name="twitter:site" content="@bladeworksorg" />
+    <meta name="twitter:image" content="https://bladeworks.devs.surf/assets/background.webp" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact · BladeWorks","description":"Get in touch with BladeWorks."}</script>
+  </head>
+  <body class="inner">
+    <div class="site">
+      <header class="masthead">
+        <a class="brand" href="index.html" aria-label="BladeWorks home">
+          <img src="assets/logo.webp" width="191" height="107" alt="bladeworks" />
+        </a>
+        <nav aria-label="Main">
+          <ul class="tabs">
+            <li><a href="index.html">home</a></li>
+            <li><a href="articles.html">articles</a></li>
+            <li><a href="contact.html" aria-current="page">contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      <section class="page-banner">
+        <img src="assets/background.webp" width="1024" height="682" alt="" style="object-position:center 75%" />
+      </section>
+
+      <main class="contact">
+        <h1 class="visually-hidden">Contact</h1>
+        <section aria-labelledby="write">
+          <h2 id="write" class="heading-emboss">Write to us</h2>
+          
+          <form
+            id="contact-form"
+            data-mode="mailto"
+            data-to="hello@bladeworks.org"
+            data-endpoint=""
+            data-web3forms-key=""
+            novalidate
+          >
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+            <div class="form-row">
+              <label for="name">Your name</label>
+              <input class="field" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Your email</label>
+              <input class="field" id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="form-row">
+              <label for="topic">Topic</label>
+              <select class="field" id="topic" name="topic">
+                <option>General</option>
+                <option>Bug report</option>
+                <option>Collaboration</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea class="field" id="message" name="message" required></textarea>
+            </div>
+            <button class="send" type="submit">Send</button>
+            <p class="notice" id="notice" role="status" hidden></p>
+          </form>
+        </section>
+
+        <aside aria-label="Other ways to reach us">
+          <h2 class="heading-emboss">Find us</h2>
+          <ul class="ways">
+        <li><img src="assets/social/twitter.png" alt="" /><div><strong>Twitter</strong><span><a href="https://x.com/bladeworksorg">@bladeworksorg</a></span></div></li>
+        <li><img src="assets/social/github.png" alt="" /><div><strong>GitHub</strong><span><a href="https://github.com/BladeWorks-Organization">BladeWorks-Organization</a></span></div></li>
+        <li><img src="assets/social/web.png" alt="" /><div><strong>Email</strong><span><a href="mailto:hello@bladeworks.org">hello@bladeworks.org</a></span></div></li>
+          </ul>
+        </aside>
+      </main>
+
+      <footer class="lower">
+        <div class="colophon">
+          <p>Copyright © 2026 BladeWorks. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script defer src="assets/site.js"></script>
+  </body>
+</html>
