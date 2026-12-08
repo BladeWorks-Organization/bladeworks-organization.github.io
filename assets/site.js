@@ -374,17 +374,60 @@
 
     (async () => {
       try {
+        const isNewerId = (a, b) => {
+          const sa = String(a || "").trim();
+          const sb = String(b || "").trim();
+          if (!/^\d{5,25}$/.test(sa)) return false;
+          if (!/^\d{5,25}$/.test(sb)) return true;
+          try {
+            return BigInt(sa) > BigInt(sb);
+          } catch {
+            return sa.length > sb.length || (sa.length === sb.length && sa > sb);
+          }
+        };
+
+        const mProf = profileUrl.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)/i);
+        const mStatusInit = postUrl.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/i);
+        const profileHandle = (mProf && mProf[1]) || (mStatusInit && mStatusInit[1]) || "";
+        let currentId = mStatusInit ? mStatusInit[2] : "";
         let targetPost = postUrl;
+
         if (feedUrl) {
           try {
             const fRes = await fetch(feedUrl);
             if (fRes.ok) {
               const fTxt = await fRes.text();
-              const m = fTxt.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i);
-              if (m) targetPost = m[0];
+              const m = fTxt.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/i);
+              if (m && isNewerId(m[2], currentId)) {
+                currentId = m[2];
+                targetPost = m[0];
+              }
             }
           } catch {}
         }
+
+        if (profileHandle) {
+          try {
+            const safeHandle = profileHandle.replace(/[^A-Za-z0-9_]/g, "");
+            const jRes = await fetch(`https://r.jina.ai/https://x.com/${encodeURIComponent(safeHandle)}`, {
+              headers: { "X-No-Cache": "true" },
+            });
+            if (jRes.ok) {
+              const jTxt = await jRes.text();
+              const re = new RegExp("https?://(?:www\\.)?(?:x|twitter)\\.com/" + safeHandle + "/status/(\\d{5,25})", "gi");
+              let best = "";
+              let m;
+              while ((m = re.exec(jTxt)) !== null) {
+                if (isNewerId(m[1], best)) best = m[1];
+              }
+              if (best && (!currentId || isNewerId(best, currentId))) {
+                currentId = best;
+                targetPost = `https://x.com/${safeHandle}/status/${best}`;
+              }
+            }
+          } catch {}
+        }
+
         const mStatus = targetPost.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/i);
         if (mStatus) {
           const [, user, id] = mStatus;
@@ -421,9 +464,8 @@
             }
           } catch {}
         }
-        const mProf = profileUrl.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)/i);
-        if (mProf) {
-          const r3 = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(mProf[1])}`);
+        if (profileHandle) {
+          const r3 = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(profileHandle)}`);
           if (r3.ok) {
             const u = await r3.json();
             if (u && u.user) {
