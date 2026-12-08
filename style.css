@@ -18,6 +18,9 @@
 
   --bg-color: #8fb14a;
   --bg-image: url("assets/background.webp");
+  --bg-size: cover;
+  --bg-repeat: no-repeat;
+  --bg-position: center;
   --bg-texture: none;
   --bg-texture-opacity: 0;
   --site-border: #000;
@@ -29,6 +32,20 @@
     #5b5c5f 50%,
     #636466 100%
   );
+  --masthead-overlay-image: none;
+  --masthead-overlay-repeat: repeat-x;
+  --masthead-overlay-pos: top left;
+  --masthead-overlay-size: auto 44px;
+  --masthead-overlay-opacity: 1;
+  --masthead-overlay-z: 2;
+  --page-top-image: none;
+  --page-top-repeat: repeat-x;
+  --page-top-size: auto 48px;
+  --page-top-height: 0px;
+  --page-top-width: min(var(--page-w), calc(100% - 32px));
+  --page-top-opacity: 1;
+  --page-top-z: 0;
+  --page-top-position: absolute;
   --tab-active-bg: linear-gradient(
     180deg,
     #6a9d31 0%,
@@ -61,7 +78,25 @@
 }
 
 html {
+  position: relative;
   scroll-behavior: smooth;
+}
+html::before {
+  content: "";
+  position: var(--page-top-position);
+  top: 0;
+  left: 0;
+  right: 0;
+  width: var(--page-top-width);
+  margin-inline: auto;
+  height: var(--page-top-height);
+  pointer-events: none;
+  z-index: var(--page-top-z);
+  background-image: var(--page-top-image);
+  background-repeat: var(--page-top-repeat);
+  background-position: top left;
+  background-size: var(--page-top-size);
+  opacity: var(--page-top-opacity);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -89,7 +124,10 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: var(--bg-image) center / cover no-repeat;
+  background-image: var(--bg-image);
+  background-position: var(--bg-position);
+  background-size: var(--bg-size);
+  background-repeat: var(--bg-repeat);
 }
 /* Optional theme texture overlay */
 body::after {
@@ -125,6 +163,8 @@ img {
 
 /* ---------- Page shell ---------- */
 .site {
+  position: relative;
+  z-index: 1;
   width: min(var(--page-w), calc(100% - 32px));
   margin: 34px auto 46px;
   border: 2px solid var(--site-border);
@@ -140,8 +180,33 @@ img {
   align-items: flex-end;
   justify-content: space-between;
   padding: 0 46px 0 23px;
-  background: var(--masthead-bg);
+  background: linear-gradient(
+    0deg,
+    #000 0%,
+    #3a3a3c 32%,
+    #4c4d4f 50%,
+    #5b5c5f 50%,
+    #636466 100%
+  );
   border-bottom: 2px solid var(--green-line);
+  overflow: hidden;
+}
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--masthead-overlay-z);
+  background-image: var(--masthead-overlay-image);
+  background-repeat: var(--masthead-overlay-repeat);
+  background-position: var(--masthead-overlay-pos);
+  background-size: var(--masthead-overlay-size);
+  opacity: var(--masthead-overlay-opacity);
+}
+.brand,
+.masthead nav {
+  position: relative;
+  z-index: 1;
 }
 .brand {
   align-self: center;
@@ -600,6 +665,16 @@ h2 {
   font-family: var(--font-arial);
   font-size: 17px;
   line-height: 1.32;
+}
+.post-body-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  max-height: calc(1.32em * 3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .colophon {

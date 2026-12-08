@@ -294,4 +294,147 @@
       }
     });
   }
+
+  /* ---- Dynamic Latest Twitter Post Hydration ---- */
+  const latestPostSection = document.getElementById("latest-post");
+  if (latestPostSection) {
+    const postUrl = latestPostSection.dataset.postUrl || "";
+    const profileUrl = latestPostSection.dataset.profileUrl || "";
+    const feedUrl = latestPostSection.dataset.feedUrl || "";
+    const maxChars = Math.max(40, Number(latestPostSection.dataset.maxChars) || 180);
+
+    const cleanPostText = (txt, range) => {
+      let raw = String(txt || "");
+      if (Array.isArray(range) && range.length === 2 && Number.isFinite(Number(range[0])) && Number.isFinite(Number(range[1]))) {
+        const s = Math.max(0, Number(range[0]));
+        const e = Math.max(s, Number(range[1]));
+        raw = Array.from(raw).slice(s, e).join("");
+      }
+      return raw
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/https?:\/\/(?:t\.co|pic\.twitter\.com|pic\.x\.com)\/\S+/gi, " ")
+        .replace(/https?:\/\/\S+\.(?:png|jpe?g|webp|gif|svg|avif|mp4|mov|webm|m4v|m3u8)(?:[?#]\S*)?/gi, " ")
+        .replace(/\bpic\.(?:twitter|x)\.com\/\S+/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">")
+        .replace(/&quot;/gi, '"')
+        .replace(/&#0*39;|&apos;/gi, "'")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    };
+
+    const truncatePost = (txt, range) => {
+      const clean = cleanPostText(txt, range);
+      if (clean.length <= maxChars) return clean;
+      const slice = clean.slice(0, maxChars);
+      return `${slice.replace(/\s+\S*$/, "").trim() || slice.trim()}…`;
+    };
+
+    const formatUtc = (dateVal) => {
+      const dt = new Date(dateVal);
+      if (Number.isNaN(dt.getTime())) return "";
+      const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const mon = M[dt.getUTCMonth()];
+      const day = String(dt.getUTCDate()).padStart(2, "0");
+      const yr = dt.getUTCFullYear();
+      let h = dt.getUTCHours();
+      const min = String(dt.getUTCMinutes()).padStart(2, "0");
+      const ap = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${mon} ${day} ${yr}, ${h}:${min} ${ap} (UTC)`;
+    };
+
+    const applyLatest = (info) => {
+      if (!info) return;
+      const avEl = latestPostSection.querySelector(".post-avatar");
+      const nameEl = latestPostSection.querySelector(".post-meta strong");
+      const timeEl = latestPostSection.querySelector(".post-meta time");
+      const openEl = latestPostSection.querySelector(".post-open");
+      const bodyEl = latestPostSection.querySelector(".post-body");
+      const bodyTextEl = (bodyEl && bodyEl.querySelector(".post-body-text")) || bodyEl;
+      if (avEl && info.avatarUrl) {
+        avEl.style.background = `url("${info.avatarUrl}") center / cover`;
+      }
+      if (nameEl && info.authorName) nameEl.textContent = info.authorName;
+      if (timeEl && info.createdAt) {
+        const dt = new Date(info.createdAt);
+        if (!Number.isNaN(dt.getTime())) {
+          timeEl.setAttribute("datetime", dt.toISOString());
+          timeEl.textContent = formatUtc(dt);
+        }
+      }
+      if (openEl && info.postUrl) openEl.href = info.postUrl;
+      if (bodyTextEl && info.text !== undefined) {
+        bodyTextEl.textContent = truncatePost(info.text, info.displayRange);
+      }
+    };
+
+    (async () => {
+      try {
+        let targetPost = postUrl;
+        if (feedUrl) {
+          try {
+            const fRes = await fetch(feedUrl);
+            if (fRes.ok) {
+              const fTxt = await fRes.text();
+              const m = fTxt.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i);
+              if (m) targetPost = m[0];
+            }
+          } catch {}
+        }
+        const mStatus = targetPost.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/i);
+        if (mStatus) {
+          const [, user, id] = mStatus;
+          try {
+            const r = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(user)}/status/${id}`);
+            if (r.ok) {
+              const j = await r.json();
+              if (j && j.tweet) {
+                const useRawRange = j.tweet.raw_text && j.tweet.raw_text.text && Array.isArray(j.tweet.raw_text.display_text_range);
+                applyLatest({
+                  authorName: j.tweet.author && j.tweet.author.name,
+                  avatarUrl: j.tweet.author && j.tweet.author.avatar_url,
+                  text: useRawRange ? j.tweet.raw_text.text : (j.tweet.text || (j.tweet.raw_text && j.tweet.raw_text.text) || ""),
+                  displayRange: useRawRange ? j.tweet.raw_text.display_text_range : null,
+                  createdAt: j.tweet.created_timestamp ? j.tweet.created_timestamp * 1000 : j.tweet.created_at,
+                  postUrl: j.tweet.url || targetPost,
+                });
+                return;
+              }
+            }
+          } catch {}
+          try {
+            const r2 = await fetch(`https://api.vxtwitter.com/${encodeURIComponent(user)}/status/${id}`);
+            if (r2.ok) {
+              const v = await r2.json();
+              applyLatest({
+                authorName: v.user_name,
+                avatarUrl: v.user_profile_image_url,
+                text: v.text,
+                createdAt: v.date_epoch ? v.date_epoch * 1000 : v.date,
+                postUrl: targetPost,
+              });
+              return;
+            }
+          } catch {}
+        }
+        const mProf = profileUrl.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)/i);
+        if (mProf) {
+          const r3 = await fetch(`https://api.fxtwitter.com/${encodeURIComponent(mProf[1])}`);
+          if (r3.ok) {
+            const u = await r3.json();
+            if (u && u.user) {
+              applyLatest({
+                authorName: u.user.name,
+                avatarUrl: u.user.avatar_url ? u.user.avatar_url.replace(/_normal(\.[a-z]+)$/i, "_200x200$1") : "",
+              });
+            }
+          }
+        }
+      } catch {}
+    })();
+  }
 })();
