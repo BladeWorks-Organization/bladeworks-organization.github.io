@@ -1,3 +1,49 @@
+@font-face {
+  font-family: "Copperplate Gothic Bold";
+  src:
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic Bold";
+  src:
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic Light";
+  src:
+    url("https://fonts.cdnfonts.com/s/13447/copperplate-gothic-light.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic";
+  src:
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic";
+  src:
+    url("https://fonts.cdnfonts.com/s/13447/copperplate-gothic-light.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --page-w: 1040px;
   --pad-x: 44px;
@@ -428,7 +474,7 @@ h2 {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.005em;
-  font-family: "Copperplate Gothic Bold", serif !important;
+  font-family: "Copperplate Gothic Bold", "Copperplate Gothic", "Copperplate Gothic Light", Copperplate, serif !important;
 }
 
 .heading-emboss {
@@ -708,7 +754,53 @@ h2 {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  :root {
+  @font-face {
+  font-family: "Copperplate Gothic Bold";
+  src:
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic Bold";
+  src:
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic Light";
+  src:
+    url("https://fonts.cdnfonts.com/s/13447/copperplate-gothic-light.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic";
+  src:
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/e3062d8da98d4c90af3ad8613ca226e7.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copperplate Gothic";
+  src:
+    url("https://fonts.cdnfonts.com/s/13447/copperplate-gothic-light.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
     --pad-x: 22px;
     --col-gap: 0px;
   }
