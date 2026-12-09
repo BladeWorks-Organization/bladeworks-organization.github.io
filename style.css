@@ -658,6 +658,9 @@ h2 {
 }
 .post-body {
   margin: 0;
+  height: calc(1.32em * 2 + 26px);
+  min-height: calc(1.32em * 2 + 26px);
+  max-height: calc(1.32em * 2 + 26px);
   padding: 12px 16px 14px;
   border-radius: 0 0 5px 5px;
   background: var(--gloss-green);
@@ -665,13 +668,17 @@ h2 {
   font-family: var(--font-arial);
   font-size: 17px;
   line-height: 1.32;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 .post-body-text {
+  width: 100%;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  max-height: calc(1.32em * 3);
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-height: calc(1.32em * 2);
   overflow: hidden;
   text-overflow: ellipsis;
   overflow-wrap: anywhere;
@@ -1152,6 +1159,13 @@ h2 {
   color: var(--muted);
   font: 14px var(--font);
 }
+.menu > .count,
+.cloud > .count {
+  width: 100%;
+  display: block;
+  padding: 8px 2px;
+  line-height: 1.35;
+}
 .cloud {
   display: flex;
   flex-wrap: wrap;
@@ -1160,6 +1174,9 @@ h2 {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.cloud:not(:has(> .count)) {
+  padding-top: 8px;
 }
 .cloud button {
   padding: 0;

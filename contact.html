@@ -55,10 +55,13 @@
           
           <form
             id="contact-form"
-            data-mode="mailto"
-            data-to="hello@bladeworks.org"
+            data-mode="googleforms"
             data-endpoint=""
             data-web3forms-key=""
+            data-gf-name=""
+            data-gf-email=""
+            data-gf-topic=""
+            data-gf-message=""
             novalidate
           >
             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
@@ -84,7 +87,6 @@
               <textarea class="field" id="message" name="message" required></textarea>
             </div>
             <button class="send" type="submit">Send</button>
-            <p class="notice" id="notice" role="status" hidden></p>
           </form>
         </section>
 

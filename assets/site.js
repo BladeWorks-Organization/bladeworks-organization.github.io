@@ -189,8 +189,8 @@
   /* ---- Contact Form ---- */
   const form = document.getElementById("contact-form");
   if (form) {
-    const notice = document.getElementById("notice");
     const submitBtn = form.querySelector(".send");
+    const defaultBtnText = submitBtn ? submitBtn.textContent : "Send";
     const checks = {
       name: (v) => (v.trim() ? "" : "Please enter your name."),
       email: (v) =>
@@ -236,61 +236,152 @@
         return;
       }
 
-      const mode = form.dataset.mode || "mailto";
-      const to = form.dataset.to || "hello@bladeworks.org";
-      const endpoint = form.dataset.endpoint || "";
-      const web3formsKey = form.dataset.web3formsKey || "";
+      const mode = form.dataset.mode || "googleforms";
+      const endpoint = (form.dataset.endpoint || "").trim();
+      const web3formsKey = (form.dataset.web3formsKey || "").trim();
+      const gfName = (form.dataset.gfName || "").trim();
+      const gfEmail = (form.dataset.gfEmail || "").trim();
+      const gfTopic = (form.dataset.gfTopic || "").trim();
+      const gfMessage = (form.dataset.gfMessage || "").trim();
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
       const topic = form.elements.topic.value;
       const message = form.elements.message.value.trim();
 
-      const openMailto = (statusText) => {
-        const subject = `[${topic}] from ${name}`;
-        const body = `${message}\n\n— ${name} <${email}>`;
-        notice.hidden = false;
-        notice.textContent = statusText;
-        location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const TOPIC_META = {
+        "bug report": { key: "bug-report", label: "Bug report", tag: "[BUG REPORT]", priority: "High" },
+        "collaboration": { key: "collaboration", label: "Collaboration", tag: "[COLLABORATION]", priority: "Medium" },
+        "general": { key: "general", label: "General", tag: "[GENERAL]", priority: "Normal" },
+        "other": { key: "other", label: "Other", tag: "[OTHER]", priority: "Normal" },
       };
+      const meta = TOPIC_META[String(topic || "General").trim().toLowerCase()] || {
+        key: "other",
+        label: String(topic || "Other").trim(),
+        tag: `[${String(topic || "OTHER").trim().toUpperCase().slice(0, 24)}]`,
+        priority: "Normal",
+      };
+      const submittedAt = new Date().toISOString();
+      const categorizedSummary = `${meta.tag} Category: ${meta.label} (Priority: ${meta.priority})\nFrom: ${name} <${email}>\nSubmitted: ${submittedAt}\n\n${message}`;
 
-      if (mode === "mailto" || (mode === "web3forms" && !web3formsKey) || ((mode === "formspree" || mode === "webhook") && !endpoint)) {
-        openMailto("Opening your email app.");
+      const isLocalOrigin = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+      if (
+        (mode === "googleforms" && (!endpoint || (!gfName && !gfEmail && !gfMessage))) ||
+        (mode === "web3forms" && !web3formsKey) ||
+        ((mode === "formspree" || mode === "webhook") && !endpoint) ||
+        mode === "mailto"
+      ) {
+        window.alert("Submission failed: contact form API is not configured yet.");
         return;
       }
 
-      if (submitBtn) submitBtn.disabled = true;
-      notice.hidden = false;
-      notice.textContent = "Sending…";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
 
       try {
-        let res;
-        if (mode === "web3forms") {
-          res = await fetch("https://api.web3forms.com/submit", {
+        if (mode === "googleforms") {
+          const gfUrl = endpoint.replace(/\/viewform(?:\?.*)?$/i, "/formResponse");
+          if (!/^https:\/\/docs\.google\.com\/forms\//i.test(gfUrl)) {
+            throw new Error("Invalid Google Form endpoint");
+          }
+          const params = new URLSearchParams();
+          if (gfName) params.append(gfName, name);
+          if (gfEmail) params.append(gfEmail, email);
+          if (gfTopic) params.append(gfTopic, meta.label);
+          if (gfMessage) params.append(gfMessage, categorizedSummary);
+          await fetch(gfUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: params,
+          });
+          if (isLocalOrigin) {
+            fetch("/api/contact/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name,
+                email,
+                topic: meta.label,
+                categoryKey: meta.key,
+                categoryTag: meta.tag,
+                priority: meta.priority,
+                message,
+                categorizedSummary,
+                source: "googleforms-local",
+                submittedAt,
+              }),
+            }).catch(() => {});
+          }
+        } else if (mode === "local") {
+          const targetUrl = endpoint || "/api/contact/submit";
+          const res = await fetch(targetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              name,
+              email,
+              topic: meta.label,
+              categoryKey: meta.key,
+              categoryTag: meta.tag,
+              priority: meta.priority,
+              message,
+              categorizedSummary,
+              source: "local-form",
+              submittedAt,
+            }),
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+        } else if (mode === "web3forms") {
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
               access_key: web3formsKey,
-              subject: `[BladeWorks Contact: ${topic}] from ${name}`,
+              subject: `${meta.tag} [BladeWorks Contact] from ${name}`,
+              category: meta.label,
+              category_key: meta.key,
+              priority: meta.priority,
               from_name: name,
               email,
-              topic,
-              message,
+              topic: meta.label,
+              message: categorizedSummary,
             }),
           });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || (data && data.success === false)) {
+            throw new Error("HTTP " + res.status);
+          }
         } else {
-          res = await fetch(endpoint, {
+          const res = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name, email, topic, message }),
+            body: JSON.stringify({
+              category: meta.label,
+              categoryKey: meta.key,
+              categoryTag: meta.tag,
+              priority: meta.priority,
+              subject: `${meta.tag} BladeWorks Contact from ${name}`,
+              name,
+              email,
+              topic: meta.label,
+              message,
+              categorizedSummary,
+              submittedAt,
+            }),
           });
+          if (!res.ok) throw new Error("HTTP " + res.status);
         }
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        notice.textContent = "Message sent.";
         form.reset();
+        window.alert("Submitted successfully");
       } catch {
-        openMailto("Submission failed. Opening your email app instead.");
+        window.alert("Submission failed. Please try again later.");
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnText;
+        }
       }
     });
   }
@@ -355,8 +446,8 @@
       const openEl = latestPostSection.querySelector(".post-open");
       const bodyEl = latestPostSection.querySelector(".post-body");
       const bodyTextEl = (bodyEl && bodyEl.querySelector(".post-body-text")) || bodyEl;
-      if (avEl && info.avatarUrl) {
-        avEl.style.background = `url("${info.avatarUrl}") center / cover`;
+      if (avEl && info.avatarUrl && /^https?:\/\/[^"'()\\\s]+$/i.test(info.avatarUrl)) {
+        avEl.style.background = `url("${encodeURI(info.avatarUrl)}") center / cover`;
       }
       if (nameEl && info.authorName) nameEl.textContent = info.authorName;
       if (timeEl && info.createdAt) {
@@ -366,7 +457,9 @@
           timeEl.textContent = formatUtc(dt);
         }
       }
-      if (openEl && info.postUrl) openEl.href = info.postUrl;
+      if (openEl && info.postUrl && /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(info.postUrl)) {
+        openEl.href = info.postUrl;
+      }
       if (bodyTextEl && info.text !== undefined) {
         bodyTextEl.textContent = truncatePost(info.text, info.displayRange);
       }
