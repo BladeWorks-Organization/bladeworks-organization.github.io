@@ -1,1 +1,42 @@
-/* Default BladeWorks theme active */
+/* Theme: Christmas Festive */
+:root {
+  --green-dark: #8e141b;
+  --green: #c92a32;
+  --green-line: #a61b22;
+  --green-fold: #5e090e;
+  --green-link: #ff8e93;
+  --olive: #a32229;
+  --olive-link: #8c1920;
+  --paper: #f7f5f5;
+  --ink: #141212;
+  --char-1: #231f20;
+  --char-2: #322c2d;
+  --muted-light: #bfbfbf;
+  --bg-color: #b10b20;
+  --site-border: #140809;
+  --heading-emboss: #751117;
+  --tab-active-bg: linear-gradient(180deg, #e0464e 0%, #cf343c 45%, #b52028 47%, #9e171e 62%, #7d0e14 100%);
+  --gloss-green: linear-gradient(180deg, var(--green-dark) 0%, var(--green) 100%);
+  --footer-bg: linear-gradient(180deg, var(--char-1) 0%, var(--char-2) 27%);
+  --bg-image: url("assets/background-winter.webp");
+  --bg-size: cover;
+  --bg-repeat: no-repeat;
+  --bg-position: center;
+  --bg-texture: none;
+  --bg-texture-opacity: 0;
+  --masthead-overlay-image: url("assets/uploads/texture-snow-top-mxfybynx.png");
+  --masthead-overlay-repeat: repeat-x;
+  --masthead-overlay-pos: top left;
+  --masthead-overlay-size: auto 42px;
+  --masthead-overlay-opacity: 0.95;
+  --masthead-overlay-z: 2;
+  --page-top-image: none;
+  --page-top-repeat: repeat-x;
+  --page-top-size: auto 0px;
+  --page-top-height: 0px;
+  --page-top-width: min(var(--page-w), calc(100% - 32px));
+  --page-top-opacity: 0.95;
+  --page-top-z: 5;
+  --page-top-position: absolute;
+  --post-avatar: url("assets/post-avatar.svg");
+}
