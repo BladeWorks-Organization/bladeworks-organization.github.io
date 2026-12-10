@@ -62,9 +62,10 @@
           
           <form
             id="contact-form"
-            data-mode="googleforms"
-            data-endpoint="https://docs.google.com/forms/d/e/1FAIpQLSfSdx8wXUra6GJqttzNLPb7LcIq6oO3NAiFc2ZqyZlrPwPzew/formResponse"
+            data-mode="apps-script"
+            data-endpoint="https://script.google.com/macros/s/AKfycbyA7oHwS968kdWHiihVBaNPjJcs6zBUQjBs-Y7qDtBl-PZiaxp0ofngx7w0RDJ74nZv/exec"
             data-web3forms-key=""
+            data-turnstile-sitekey="0x4AAAAAAGpKP-YflGGmi4Wi"
             data-gf-name="entry.991233386"
             data-gf-email="entry.720612428"
             data-gf-topic="entry.406486745"
@@ -93,6 +94,9 @@
               <label for="message">Message</label>
               <textarea class="field" id="message" name="message" required></textarea>
             </div>
+            <div class="form-row">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGpKP-YflGGmi4Wi" data-theme="light"></div>
+            </div>
             <button class="send" type="submit">Send</button>
           </form>
         </section>
@@ -115,5 +119,6 @@
     </div>
 
     <script defer src="assets/site.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </body>
 </html>

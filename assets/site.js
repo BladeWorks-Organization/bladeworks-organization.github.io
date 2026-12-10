@@ -236,9 +236,10 @@
         return;
       }
 
-      const mode = form.dataset.mode || "googleforms";
+      const mode = form.dataset.mode || "apps-script";
       const endpoint = (form.dataset.endpoint || "").trim();
       const web3formsKey = (form.dataset.web3formsKey || "").trim();
+      const turnstileKey = (form.dataset.turnstileSitekey || "").trim();
       const gfName = (form.dataset.gfName || "").trim();
       const gfEmail = (form.dataset.gfEmail || "").trim();
       const gfTopic = (form.dataset.gfTopic || "").trim();
@@ -247,6 +248,8 @@
       const email = form.elements.email.value.trim();
       const topic = form.elements.topic.value;
       const message = form.elements.message.value.trim();
+      const tsField = form.querySelector('[name="cf-turnstile-response"]');
+      const turnstileToken = tsField ? String(tsField.value || "").trim() : "";
 
       const TOPIC_META = {
         "bug report": { key: "bug-report", label: "Bug report", tag: "[BUG REPORT]", priority: "High" },
@@ -266,6 +269,7 @@
       const isLocalOrigin = location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
       if (
+        (mode === "apps-script" && !endpoint) ||
         (mode === "googleforms" && (!endpoint || (!gfName && !gfEmail && !gfMessage))) ||
         (mode === "web3forms" && !web3formsKey) ||
         ((mode === "formspree" || mode === "webhook") && !endpoint) ||
@@ -275,13 +279,61 @@
         return;
       }
 
+      if (turnstileKey && !turnstileToken) {
+        window.alert("Please complete the human verification check first.");
+        return;
+      }
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending…";
       }
 
       try {
-        if (mode === "googleforms") {
+        if (mode === "apps-script") {
+          if (!/^https:\/\/script\.google\.com\/macros\//i.test(endpoint)) {
+            throw new Error("Invalid Apps Script URL");
+          }
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name,
+              email,
+              topic: meta.label,
+              categoryKey: meta.key,
+              categoryTag: meta.tag,
+              priority: meta.priority,
+              message,
+              categorizedSummary,
+              turnstileToken,
+              botcheck: "",
+              submittedAt,
+            }),
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || (data && data.ok === false)) {
+            throw new Error((data && data.error) || ("HTTP " + res.status));
+          }
+          if (isLocalOrigin) {
+            fetch("/api/contact/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name,
+                email,
+                topic: meta.label,
+                categoryKey: meta.key,
+                categoryTag: meta.tag,
+                priority: meta.priority,
+                message,
+                categorizedSummary,
+                source: "apps-script-local",
+                submittedAt,
+              }),
+            }).catch(() => {});
+          }
+        } else if (mode === "googleforms") {
           const gfUrl = endpoint.replace(/\/viewform(?:\?.*)?$/i, "/formResponse");
           if (!/^https:\/\/docs\.google\.com\/forms\//i.test(gfUrl)) {
             throw new Error("Invalid Google Form endpoint");
@@ -374,9 +426,19 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
         }
         form.reset();
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          window.turnstile.reset();
+        }
         window.alert("Submitted successfully");
-      } catch {
-        window.alert("Submission failed. Please try again later.");
+      } catch (err) {
+        if (window.turnstile && typeof window.turnstile.reset === "function") {
+          window.turnstile.reset();
+        }
+        window.alert(
+          err && err.message && err.message.indexOf("HTTP") !== 0 && err.message !== "Failed to fetch"
+            ? "Submission failed: " + err.message
+            : "Submission failed. Please try again later."
+        );
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
