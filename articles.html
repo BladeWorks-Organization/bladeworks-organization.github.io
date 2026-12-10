@@ -59,15 +59,43 @@
         <h1 class="visually-hidden">Articles</h1>
         <section class="listing" aria-labelledby="listing-title">
           <h2 id="listing-title" class="visually-hidden heading-emboss" hidden>All articles</h2>
+          <div class="ribbon">
+            <span>Featured:</span>
+            <a href="articles/shipping-musicbox-for-the-holidays.html">Shipping MusicBox for the holidays (read here)</a>
+          </div>
 
           <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
           <ul class="entries">
-
+            <li class="entry" id="shipping-musicbox-for-the-holidays" data-cat="projects" data-tags="musicbox desktop open-source release" data-month="2026-12">
+              <div class="date-badge" aria-hidden="true">
+                <span class="d">10</span><span class="m">Dec</span><span class="y">2026</span>
+              </div>
+              <article>
+                <h3><a href="articles/shipping-musicbox-for-the-holidays.html">Shipping MusicBox for the holidays</a></h3>
+                <p class="entry-meta">
+                  <time datetime="2026-12-10">Dec 10 2026</time> · by cbladeOfficial · in
+                  <button class="link-btn" type="button" data-filter="cat:projects">Projects</button>
+                  · 3 min read
+                </p>
+                <div class="entry-text">
+                  <p>We are releasing MusicBox, our new open-source desktop music player built for local audio collections, just in time for the holidays.</p>
+                </div>
+                <div class="entry-foot">
+                  <ul class="tags">
+                    <li><button class="tag" type="button" data-filter="tag:musicbox">musicbox</button></li>
+                    <li><button class="tag" type="button" data-filter="tag:desktop">desktop</button></li>
+                    <li><button class="tag" type="button" data-filter="tag:open-source">open-source</button></li>
+                    <li><button class="tag" type="button" data-filter="tag:release">release</button></li>
+                  </ul>
+                  <a class="read-more" href="articles/shipping-musicbox-for-the-holidays.html">Read article →</a>
+                </div>
+              </article>
+            </li>
           </ul>
 
-          <p class="empty" id="empty">
-            No articles published yet.
+          <p class="empty" id="empty" hidden>
+            No articles match that. <button class="link-btn" type="button" data-clear>Show all articles</button>
           </p>
         </section>
 
@@ -80,21 +108,24 @@
           <section class="widget" aria-labelledby="cat-title">
             <h2 id="cat-title" class="heading-emboss">Categories</h2>
             <ul class="menu">
-              <li class="count">No categories yet.</li>
+              <li><button type="button" data-filter="cat:projects">Projects <span class="count">(1)</span></button></li>
             </ul>
           </section>
 
           <section class="widget" aria-labelledby="tags-title">
             <h2 id="tags-title" class="heading-emboss">Tags</h2>
             <ul class="cloud">
-              <li class="count">No tags yet.</li>
+              <li><button type="button" data-filter="tag:musicbox" style="font-size: 16px">musicbox</button></li>
+              <li><button type="button" data-filter="tag:desktop" style="font-size: 16px">desktop</button></li>
+              <li><button type="button" data-filter="tag:open-source" style="font-size: 16px">open-source</button></li>
+              <li><button type="button" data-filter="tag:release" style="font-size: 16px">release</button></li>
             </ul>
           </section>
 
           <section class="widget" aria-labelledby="archive-title">
             <h2 id="archive-title" class="heading-emboss">Archive</h2>
             <ul class="menu">
-              <li class="count">No archive entries yet.</li>
+              <li><button type="button" data-filter="month:2026-12">December 2026 <span class="count">(1)</span></button></li>
             </ul>
           </section>
 
