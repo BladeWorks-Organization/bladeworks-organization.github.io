@@ -5,9 +5,17 @@
     <link>https://bladeworks.devs.surf/</link>
     <description>BladeWorks is an open-source organization that builds random niche projects for fun, just because we can.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:32:10 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 13:03:23 GMT</lastBuildDate>
     <generator>BladeWorks</generator>
     <atom:link href="https://bladeworks.devs.surf/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Globe: A 3D Desktop Sphere for Launching Apps and Shortcuts</title>
+      <link>https://bladeworks.devs.surf/articles/globe-a-3d-desktop-sphere-for-launching-apps-and-shortcuts</link>
+      <guid isPermaLink="true">https://bladeworks.devs.surf/articles/globe-a-3d-desktop-sphere-for-launching-apps-and-shortcuts</guid>
+      <pubDate>Fri, 11 Dec 2026 13:01:45 GMT</pubDate>
+      <category>Projects</category>
+      <description>We are releasing Globe as a holiday gift for our users. It is a spinnable 3D desktop sphere that organizes your apps, folders, and links.</description>
+    </item>
     <item>
       <title>Shipping MusicBox for the holidays</title>
       <link>https://bladeworks.devs.surf/articles/shipping-musicbox-for-the-holidays</link>
