@@ -415,6 +415,10 @@ img {
   color: var(--green-link);
   white-space: nowrap;
 }
+.caption a:hover {
+  color: var(--green-link);
+  color: color-mix(in srgb, var(--green-link) 68%, #ffffff);
+}
 
 .arrow {
   position: absolute;
@@ -702,7 +706,8 @@ h2 {
 }
 .post-open:hover,
 .footer-links a:hover {
-  color: #9bf06f;
+  color: var(--green-link);
+  color: color-mix(in srgb, var(--green-link) 68%, #ffffff);
 }
 .post-body {
   margin: 0;
@@ -1318,7 +1323,7 @@ h2 {
   place-items: center;
 }
 .icon-btn:hover:not(:disabled) {
-  color: #9bf06f;
+  color: var(--green-link);
 }
 .icon-btn:disabled {
   color: #555;
