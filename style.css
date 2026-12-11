@@ -546,12 +546,14 @@ h2 {
   border-bottom: 8px solid var(--green-fold);
   border-left: 19px solid transparent;
 }
-.ribbon a {
+.ribbon a,
+.ribbon a:visited {
   color: #ffff00;
   font-style: italic;
   text-decoration: none;
 }
 .ribbon a:hover {
+  color: #ffff00;
   text-decoration: underline;
 }
 
@@ -987,12 +989,15 @@ h2 {
   border-bottom: 8px solid var(--green-fold);
   border-left: 19px solid transparent;
 }
-.inner .ribbon a {
+.inner .ribbon a,
+.inner .ribbon a:visited {
   color: #ffff00;
   font-style: italic;
+  text-decoration: none;
 }
 .inner .ribbon a:hover {
-  color: #fff;
+  color: #ffff00;
+  text-decoration: underline;
 }
 .link-btn {
   padding: 0;
@@ -1777,4 +1782,23 @@ textarea.field {
   margin-top: 0;
   border-top: 0;
   box-shadow: none;
+}
+
+.not-found-page {
+  padding: 58px var(--pad-x) 74px;
+}
+.page-hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: bold;
+  font-family: "Copperplate Gothic Bold", "Copperplate Gothic", "Copperplate Gothic Light", Copperplate, serif;
+}
+.not-found-line {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink);
+}
+.not-found-line a {
+  color: var(--olive-link);
+}
 }
