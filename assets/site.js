@@ -652,8 +652,9 @@
 
     if (viewHost.classList.contains("article-single")) {
       const slug = viewHost.dataset.articleSlug || "";
-      const viewEl = viewHost.querySelector("[data-article-views]");
-      if (slug && viewEl) {
+      const viewEls = [...document.querySelectorAll(`[data-article-views][data-slug="${CSS.escape(slug)}"]`)];
+      if (slug && viewEls.length) {
+        const updateAllViews = (count) => viewEls.forEach((el) => showViews(el, count));
         (async () => {
           try {
             if ((vMode === "apps-script" || vMode === "custom") && vEp) {
@@ -671,7 +672,7 @@
                 });
                 const data = await res.json().catch(() => null);
                 if (data && data.ok && typeof data.views === "number") {
-                  showViews(viewEl, data.views);
+                  updateAllViews(data.views);
                   try { sessionStorage.setItem(sKey, "1"); } catch {}
                   return;
                 }
@@ -680,7 +681,7 @@
                 const res = await fetch(`${vEp}${sep}action=views&slug=${encodeURIComponent(slug)}`);
                 const data = await res.json().catch(() => null);
                 if (data && data.ok && typeof data.views === "number") {
-                  showViews(viewEl, data.views);
+                  updateAllViews(data.views);
                 }
               }
             } else if (vMode === "goatcounter" && gcCode) {
@@ -697,7 +698,7 @@
                 const j = await r.json().catch(() => null);
                 if (j && (j.count_unique || j.count)) {
                   const num = Number(String(j.count_unique || j.count).replace(/[^0-9]/g, ""));
-                  if (Number.isFinite(num)) showViews(viewEl, num);
+                  if (Number.isFinite(num)) updateAllViews(num);
                 }
               }
             }
@@ -892,15 +893,15 @@
       if (formEl && cEp && cSlug) {
         formEl.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const author = (authorInp && authorInp.value ? authorInp.value : "").trim();
+          const author = (authorInp && authorInp.value ? authorInp.value : "").trim().slice(0, 120) || "Anonymous";
           const body = (bodyInp && bodyInp.value ? bodyInp.value : "").trim();
           const botcheck = (formEl.elements.botcheck && formEl.elements.botcheck.value) || "";
           const tsWidget = formEl.querySelector(".cf-turnstile");
           const tsField = formEl.querySelector('input[name="cf-turnstile-response"]');
           const turnstileToken = tsField ? String(tsField.value || "").trim() : "";
 
-          if (!author || body.length < 2) {
-            if (statusEl) statusEl.textContent = "Enter your name and a comment.";
+          if (body.length < 2) {
+            if (statusEl) statusEl.textContent = "Please write a comment (at least 2 characters).";
             return;
           }
           if (tsWidget && !turnstileToken) {
@@ -927,7 +928,11 @@
             });
             const data = await res.json().catch(() => null);
             if (!res.ok || !data || !data.ok) {
-              throw new Error((data && data.error) || ("HTTP " + res.status));
+              const rawErr = (data && data.error) || ("HTTP " + res.status);
+              if (/valid name/i.test(rawErr)) {
+                throw new Error("Update Code.gs in Google Apps Script (Deploy -> New version) to enable Article Comments & Views.");
+              }
+              throw new Error(rawErr);
             }
             if (data.status === "pending") {
               if (statusEl) statusEl.textContent = "Submitted for moderation.";

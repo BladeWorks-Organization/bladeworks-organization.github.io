@@ -63,7 +63,7 @@
       <main class="article-wrap">
         <div class="article-topbar">
           <a href="../articles">← Back to all articles</a>
-          <span>By <strong>cbladeOfficial</strong> · in <a href="../articles?filter=cat%3Aprojects">Projects</a></span>
+          <span>By <strong>cbladeOfficial</strong><span class="article-views" data-article-views data-slug="shipping-musicbox-for-the-holidays" hidden></span> · in <a href="../articles?filter=cat%3Aprojects">Projects</a></span>
         </div>
 
         <article class="article-single" data-views-mode="apps-script" data-views-endpoint="https://script.google.com/macros/s/AKfycbyA7oHwS968kdWHiihVBaNPjJcs6zBUQjBs-Y7qDtBl-PZiaxp0ofngx7w0RDJ74nZv/exec" data-article-slug="shipping-musicbox-for-the-holidays">
@@ -73,7 +73,7 @@
           <div>
             <h1 class="article-single-title">Shipping MusicBox for the holidays</h1>
             <p class="entry-meta">
-              <time datetime="2026-12-10">Dec 10 2026</time> · by cbladeOfficial · 3 min read<span class="article-views" data-article-views data-slug="shipping-musicbox-for-the-holidays" hidden></span>
+              <time datetime="2026-12-10">Dec 10 2026</time> · by cbladeOfficial · 3 min read
             </p>
             <img class="article-cover" src="https://github.com/BladeWorks-Organization/musicbox/blob/main/docs/screenshots/albums.png?raw=true" alt="Shipping MusicBox for the holidays" />
             <div class="article-body">
@@ -128,14 +128,14 @@
               <span id="bw-reply-target"></span>
               <button type="button" class="link-btn" id="bw-reply-cancel">Cancel reply</button>
             </div>
-            <label>
-              <span>Name</span>
-              <input id="bw-comment-author" name="author" type="text" required maxlength="60" placeholder="Your name" />
-            </label>
-            <label>
-              <span>Comment</span>
-              <textarea id="bw-comment-body" name="body" required minlength="2" maxlength="2000" placeholder="Write a comment…"></textarea>
-            </label>
+            <div class="form-row">
+              <label for="bw-comment-author">Name (optional)</label>
+              <input class="field" id="bw-comment-author" name="author" type="text" maxlength="120" placeholder="Your name (leave blank for Anonymous)" />
+            </div>
+            <div class="form-row">
+              <label for="bw-comment-body">Comment</label>
+              <textarea class="field" id="bw-comment-body" name="body" required minlength="2" maxlength="2000" placeholder="Write a comment…"></textarea>
+            </div>
             <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAGpKP-YflGGmi4Wi" data-theme="light"></div>
             <div class="comment-form-actions">

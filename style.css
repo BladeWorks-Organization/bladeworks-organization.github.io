@@ -1841,45 +1841,26 @@ textarea.field {
   font-family: var(--font-arial);
 }
 .comment-form {
-  display: grid;
-  gap: 12px;
-  max-width: 680px;
-  margin-bottom: 24px;
-  padding: 16px 18px;
-  background: #dedede;
-  border: 1px solid #c2c2c2;
-  border-radius: 5px;
-  box-shadow: inset 0 1px 0 #fff;
+  display: block;
+  max-width: 560px;
+  margin-bottom: 26px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
-.comment-form label {
-  display: grid;
-  gap: 5px;
-}
-.comment-form label span {
-  font-size: 14px;
-  color: var(--olive);
-  font-weight: 600;
-}
-.comment-form input[type="text"],
-.comment-form textarea {
-  font: inherit;
-  padding: 8px 10px;
-  border: 1px solid #b5b5b5;
-  border-radius: 4px;
-  background: #fff;
-  color: var(--ink);
-}
-.comment-form textarea {
-  min-height: 92px;
-  resize: vertical;
+.comment-form textarea.field {
+  min-height: 120px;
 }
 .comment-reply-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 12px;
   padding: 7px 10px;
-  background: #efefef;
+  background: rgba(255, 255, 255, 0.55);
   border-left: 3px solid var(--green);
   border-radius: 3px;
   font-size: 14px;
@@ -1889,6 +1870,7 @@ textarea.field {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  margin-top: 12px;
 }
 .comments-thread {
   display: grid;
@@ -1945,5 +1927,4 @@ textarea.field {
     margin-left: 12px;
     padding-left: 10px;
   }
-}
 }
